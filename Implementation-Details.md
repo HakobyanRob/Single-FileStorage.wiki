@@ -1,14 +1,3 @@
-## Code Structure
-
-Here are some key details about the project:
-
-- **Storage Properties**: The project uses a `persistence/src/main/resources/storage.properties` file to determine the storage path. You can customize this path by editing the properties file.
-
-- **Storage Definition**: The `StorageDefinitionManager` interface and the `SingleFileStorageDefinitionManager` class in the `persistence` module define how storage is created, deleted, and retrieved.
-
-- **Storage Manipulation**: The `StorageManipulationManager` interface and the `SingleFileStorageManipulationManager` class in the `persistence` module handle file manipulation operations such as adding, retrieving, updating, and deleting files within the storage.
-
-## Implementation Details
 ### How the Single-FileSystem Works
 
 - **Add File** When adding a file to the storage, the file's contents are encoded in Base64 format. This approach ensures that both binary data and text in multiple languages and character sets are safely stored within the storage. Alongside the encoded content, metadata such as the filename and the length of the Base64-encoded data are stored. This metadata simplifies future retrieval and ensures that each file is uniquely identifiable within the storage.
