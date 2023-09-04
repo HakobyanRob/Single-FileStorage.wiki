@@ -1,1 +1,1 @@
-Welcome to the Single-FileStorage wiki!
+In this documentation, you will find information about the code structure of this repository and how the algorithms work.
