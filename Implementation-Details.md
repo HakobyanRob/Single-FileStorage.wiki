@@ -10,9 +10,16 @@ Example:
 Stored Data: `25|text.txt|aGVsbG9Xb3JsZA==`
 
 ### Get File
-This method is given a file name to find the file in the storage. The storage is traversed over effectively using the already known length of the files making it easy to avoid name collisions and faster than reading each byte separately.
-- **Delete File** works similar to ```Get File``` to find the file to remove from the storage. It copies all the data that should be kept in a temporary file and replaces the original storage with the temporary storage. It ensures data corruption will not happen by using a backup file to fall back to in case of any exceptions. 
-- **Update File** is just a combination of ```Delete File``` and ```Add File``` after.
+This method is given a file name to find the file in the storage. The storage is traversed over effectively using the already known lengths of the files making it easy to avoid name collisions and faster than reading each byte separately.
+A byte[] is returned to the user who can specify a file path and a new file name for the retrieved file. The user can also skip this and the file will be created with the original name in the current directory.
 
-- **Exceptions** are handled and instead a Result objects are returned describing the results of the operation.
-- **Multithreading** is handled using read and write locks which make sure that multiple reads can happen at the same time, but writes have exclusive access to the storage.
+### Delete File
+Works similar to ```Get File``` to find the file to remove from the storage. It copies all the data that should be kept into a temporary file. After traversing the whole file it replaces itself with the temporary file. It ensures data corruption will not happen by using a backup file to fall back to in case of any exceptions. 
+
+### Update File
+This method is a combination of ```Delete File``` and ```Add File``` methods.
+
+### Exceptions
+All the exceptions are handled and instead Result objects are returned describing the results of the operation.
+### Multithreading 
+Multithreading is handled using read and write locks which make sure that multiple reads can happen at the same time, but writes have exclusive access to the storage.
