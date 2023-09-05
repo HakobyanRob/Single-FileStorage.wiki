@@ -1,6 +1,6 @@
 ### How the Single-FileSystem Works
 
-####Add File
+_Add File
  When adding a file to the storage, the file's contents are encoded in Base64 format. This approach ensures that both binary data and text in multiple languages and character sets are safely stored within the storage. Alongside the encoded content, metadata such as the filename and the length of the Base64-encoded data are stored. This metadata simplifies future retrieval and ensures that each file is uniquely identifiable within the storage.
 
 Example:
