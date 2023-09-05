@@ -8,6 +8,7 @@ Example:
 - File Content: `helloWorld`
 
 Stored Data: `25|text.txt|aGVsbG9Xb3JsZA==`
+
 ### Get File
 This method is given a file name to find the file in the storage. The storage is traversed over effectively using the already known length of the files making it easy to avoid name collisions and faster than reading each byte separately.
 - **Delete File** works similar to ```Get File``` to find the file to remove from the storage. It copies all the data that should be kept in a temporary file and replaces the original storage with the temporary storage. It ensures data corruption will not happen by using a backup file to fall back to in case of any exceptions. 
